@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy New Year — Curaçao</title>
+  <title>Bonne année 2027 — Curaçao</title>
   <style>
     * {
       margin: 0;
@@ -18,13 +18,13 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: linear-gradient(
         to bottom,
-        #040b1d 0%,
-        #091d3e 38%,
-        #0c3b5e 64%,
-        #0e6f86 74%,
-        #0b4d63 82%,
-        #c8a06b 87%,
-        #e2bf85 100%
+        #03091a 0%,
+        #081b3b 35%,
+        #0c3b5e 62%,
+        #0e728a 73%,
+        #0b4f66 81%,
+        #c8a06b 86%,
+        #e5c58e 100%
       );
       position: relative;
       cursor: crosshair;
@@ -39,18 +39,32 @@
       z-index: 1;
     }
 
+    /* Moon */
+    .moon {
+      position: fixed;
+      top: 9vh;
+      right: 12vw;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fffdf0 0%, #f9e7a2 65%, #e6c667 100%);
+      box-shadow: 0 0 36px rgba(255, 232, 145, 0.7), 0 0 80px rgba(255, 215, 110, 0.35);
+      z-index: 1;
+      pointer-events: none;
+    }
+
     /* Ocean shimmer */
     .ocean {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 13vh;
-      height: 15vh;
+      height: 15.5vh;
       background: linear-gradient(
         to bottom,
-        rgba(0, 190, 210, 0.35),
-        rgba(0, 115, 145, 0.55) 60%,
-        rgba(226, 191, 133, 0.25)
+        rgba(0, 200, 220, 0.36),
+        rgba(0, 120, 150, 0.6) 55%,
+        rgba(229, 197, 142, 0.25)
       );
       z-index: 2;
       overflow: hidden;
@@ -64,16 +78,78 @@
       background: repeating-linear-gradient(
         to bottom,
         transparent 0px,
-        transparent 8px,
-        rgba(255, 255, 255, 0.08) 9px,
-        transparent 11px
+        transparent 7px,
+        rgba(255, 255, 255, 0.11) 8px,
+        transparent 10px
       );
-      animation: shimmer 4s ease-in-out infinite alternate;
+      animation: shimmer 3.2s ease-in-out infinite alternate;
+    }
+
+    .ocean::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 10vw;
+      width: 110px;
+      height: 100%;
+      background: radial-gradient(ellipse at top, rgba(255, 236, 165, 0.4), transparent 72%);
+      filter: blur(2px);
     }
 
     @keyframes shimmer {
-      0% { transform: translateX(-18px); opacity: 0.5; }
-      100% { transform: translateX(18px); opacity: 0.9; }
+      0% { transform: translateX(-22px); opacity: 0.45; }
+      100% { transform: translateX(22px); opacity: 0.95; }
+    }
+
+    /* Detailed Willemstad-inspired skyline */
+    .skyline {
+      position: fixed;
+      bottom: 28vh;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(94vw, 840px);
+      height: 110px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 4px;
+      z-index: 2;
+      opacity: 0.94;
+      pointer-events: none;
+    }
+
+    .house {
+      border-radius: 3px 3px 0 0;
+      position: relative;
+      box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .house::before {
+      content: "";
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 72%;
+      height: 12px;
+      background: inherit;
+      border-top: 2px solid rgba(255, 255, 255, 0.6);
+      border-radius: 50% 50% 0 0;
+    }
+
+    .house::after {
+      content: "";
+      position: absolute;
+      inset: 14px 8px 10px 8px;
+      background-image:
+        radial-gradient(rgba(255, 238, 175, 0.92) 2.5px, transparent 3px),
+        radial-gradient(rgba(255, 224, 130, 0.7) 2px, transparent 2.5px);
+      background-size: 13px 16px;
+      background-position: 0 0, 6px 8px;
+      opacity: 0.9;
     }
 
     /* Soft sandy beach */
@@ -82,83 +158,68 @@
       left: -5%;
       right: -5%;
       bottom: -2vh;
-      height: 16vh;
-      background: radial-gradient(ellipse at 50% 0%, #f0cf95 0%, #cfa268 55%, #9c7241 100%);
+      height: 16.5vh;
+      background: radial-gradient(ellipse at 50% 0%, #f5d8a2 0%, #d4a66a 52%, #9a6f3e 100%);
       border-top-left-radius: 50% 35%;
       border-top-right-radius: 50% 35%;
       z-index: 3;
       pointer-events: none;
-      box-shadow: 0 -6px 20px rgba(0, 210, 220, 0.25);
+      box-shadow: 0 -8px 24px rgba(0, 220, 230, 0.25);
     }
 
-    /* Curaçao-inspired Willemstad skyline */
-    .skyline {
+    .foam {
       position: fixed;
-      bottom: 27vh;
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(92vw, 760px);
-      height: 90px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      gap: 4px;
-      z-index: 2;
-      opacity: 0.9;
+      left: -5%;
+      right: -5%;
+      bottom: 13vh;
+      height: 14px;
+      background: radial-gradient(ellipse at 50% 100%, rgba(255, 255, 255, 0.55) 0%, transparent 72%);
+      z-index: 3;
       pointer-events: none;
+      animation: waveFoam 3.5s ease-in-out infinite alternate;
     }
 
-    .house {
-      border-radius: 4px 4px 0 0;
-      position: relative;
-      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.25);
-    }
-
-    .house::after {
-      content: "";
-      position: absolute;
-      inset: 14px 8px 10px 8px;
-      background-image: radial-gradient(rgba(255, 232, 160, 0.85) 2px, transparent 2.5px);
-      background-size: 12px 14px;
-      opacity: 0.8;
+    @keyframes waveFoam {
+      0% { transform: translateY(2px); opacity: 0.4; }
+      100% { transform: translateY(-4px); opacity: 0.9; }
     }
 
     /* Palm trees */
     .palm {
       position: fixed;
-      bottom: 7vh;
-      width: 240px;
-      height: 400px;
+      bottom: 7.5vh;
+      width: 245px;
+      height: 410px;
       z-index: 4;
       pointer-events: none;
       transform-origin: bottom center;
     }
 
     .palm.left {
-      left: -30px;
-      animation: swayLeft 5.5s ease-in-out infinite alternate;
+      left: -28px;
+      animation: swayLeft 5.2s ease-in-out infinite alternate;
     }
 
     .palm.right {
-      right: -30px;
+      right: -28px;
       transform: scaleX(-1);
-      animation: swayRight 6s ease-in-out infinite alternate;
+      animation: swayRight 5.8s ease-in-out infinite alternate;
     }
 
     @keyframes swayLeft {
-      0% { transform: rotate(-2deg); }
-      100% { transform: rotate(3deg); }
+      0% { transform: rotate(-2.5deg); }
+      100% { transform: rotate(3.5deg); }
     }
 
     @keyframes swayRight {
-      0% { transform: scaleX(-1) rotate(-2deg); }
-      100% { transform: scaleX(-1) rotate(3deg); }
+      0% { transform: scaleX(-1) rotate(-2.5deg); }
+      100% { transform: scaleX(-1) rotate(3.5deg); }
     }
 
-    /* Main message */
+    /* Main French headline */
     .hero {
       position: fixed;
-      top: 22vh;
+      top: 17vh;
       left: 50%;
       transform: translateX(-50%);
       text-align: center;
@@ -169,83 +230,273 @@
     }
 
     .hero h1 {
-      font-size: clamp(2.6rem, 8vw, 5.4rem);
+      font-size: clamp(2.4rem, 7.5vw, 5.1rem);
       font-weight: 800;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.02em;
       color: #fffaf0;
       text-shadow:
-        0 0 18px rgba(255, 210, 90, 0.85),
-        0 0 42px rgba(0, 212, 230, 0.55),
-        0 4px 12px rgba(0, 0, 0, 0.55);
+        0 0 18px rgba(255, 210, 90, 0.9),
+        0 0 46px rgba(0, 212, 230, 0.6),
+        0 4px 12px rgba(0, 0, 0, 0.6);
       line-height: 1.08;
     }
 
     .hero .year {
       display: block;
-      font-size: clamp(2rem, 6vw, 4rem);
+      font-size: clamp(2.1rem, 6vw, 4.1rem);
       background: linear-gradient(90deg, #ffe066, #ff9f43, #48dbfb, #ff6b81);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
       filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.45));
-      margin-top: 4px;
+      margin-top: 2px;
     }
 
     .hero p {
-      margin-top: 14px;
-      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      margin-top: 12px;
+      font-size: clamp(0.95rem, 2.3vw, 1.3rem);
       color: #d8f8ff;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
     }
 
-    .hint {
+    /* 6 / 7 Trend Hands Animation */
+    .trend-67 {
       position: fixed;
-      bottom: 18px;
+      bottom: 5.5vh;
+      left: 22%;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(6, 20, 42, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 8px 14px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.15rem;
+      pointer-events: none;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .hand-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1;
+    }
+
+    .hand-wrap .emoji {
+      font-size: 1.55rem;
+    }
+
+    .hand-wrap .num {
+      font-size: 0.78rem;
+      color: #ffe066;
+      margin-top: 2px;
+    }
+
+    .hand-left {
+      animation: bounce6 0.65s ease-in-out infinite alternate;
+    }
+
+    .hand-right {
+      animation: bounce7 0.65s ease-in-out infinite alternate;
+    }
+
+    @keyframes bounce6 {
+      0% { transform: translateY(-7px) rotate(-6deg); }
+      100% { transform: translateY(5px) rotate(6deg); }
+    }
+
+    @keyframes bounce7 {
+      0% { transform: translateY(5px) rotate(6deg); }
+      100% { transform: translateY(-7px) rotate(-6deg); }
+    }
+
+    /* Treasure Chest on the beach */
+    .treasure-btn {
+      position: fixed;
+      bottom: 4.5vh;
       left: 50%;
       transform: translateX(-50%);
       z-index: 6;
-      font-size: 0.85rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.25s ease;
+    }
+
+    .treasure-btn:hover {
+      transform: translateX(-50%) scale(1.09);
+    }
+
+    .treasure-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #fff6d1;
+      background: rgba(8, 22, 46, 0.72);
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 224, 102, 0.65);
+      box-shadow: 0 0 14px rgba(255, 210, 80, 0.45);
+      white-space: nowrap;
+      animation: pulseGlow 1.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 0 10px rgba(255, 210, 80, 0.35); }
+      100% { box-shadow: 0 0 22px rgba(255, 210, 80, 0.85); }
+    }
+
+    .chest-lid {
+      transform-origin: 18px 34px;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .treasure-btn.open .chest-lid {
+      transform: rotate(-36deg) translate(-6px, -4px);
+    }
+
+    /* Hint pill */
+    .hint {
+      position: fixed;
+      bottom: 14px;
+      right: 18px;
+      z-index: 6;
+      font-size: 0.8rem;
       color: rgba(255, 250, 240, 0.85);
-      background: rgba(6, 20, 42, 0.45);
-      padding: 6px 14px;
+      background: rgba(6, 20, 42, 0.5);
+      padding: 6px 12px;
       border-radius: 999px;
       backdrop-filter: blur(4px);
       pointer-events: none;
     }
 
-    @media (max-width: 600px) {
+    /* Love Letter Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 10, 26, 0.72);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      padding: 20px;
+    }
+
+    .modal-backdrop.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .letter-card {
+      background: linear-gradient(160deg, #fffdf7 0%, #f9eed4 100%);
+      color: #2b2118;
+      width: min(92vw, 520px);
+      border-radius: 16px;
+      padding: 32px 28px 26px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), 0 0 0 2px rgba(212, 166, 106, 0.7);
+      position: relative;
+      transform: translateY(18px) scale(0.96);
+      transition: transform 0.35s ease;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .modal-backdrop.show .letter-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .letter-card h2 {
+      font-size: 1.55rem;
+      color: #a64b2a;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .letter-card p {
+      font-size: 1.08rem;
+      line-height: 1.68;
+      text-align: left;
+      white-space: pre-line;
+    }
+
+    .close-btn {
+      margin-top: 22px;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+      background: #0e728a;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 24px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      transition: background 0.2s ease;
+    }
+
+    .close-btn:hover {
+      background: #0b5568;
+    }
+
+    @media (max-width: 640px) {
       .palm {
-        width: 170px;
-        height: 300px;
+        width: 160px;
+        height: 290px;
       }
       .skyline {
-        height: 60px;
+        height: 68px;
+      }
+      .trend-67 {
+        left: 12px;
+        bottom: 13.5vh;
+        transform: scale(0.88);
+      }
+      .hint {
+        display: none;
       }
     }
   </style>
 </head>
 <body>
+  <div class="moon" aria-hidden="true"></div>
   <canvas id="fireworks"></canvas>
 
-  <!-- Willemstad-inspired pastel buildings -->
+  <!-- Detailed Willemstad-inspired pastel buildings -->
   <div class="skyline" aria-hidden="true">
-    <div class="house" style="width:46px;height:58px;background:#e0565b;"></div>
-    <div class="house" style="width:54px;height:78px;background:#f7c948;"></div>
-    <div class="house" style="width:42px;height:64px;background:#2ec4b6;"></div>
-    <div class="house" style="width:58px;height:86px;background:#ff8c42;"></div>
-    <div class="house" style="width:48px;height:68px;background:#4ea8de;"></div>
-    <div class="house" style="width:50px;height:74px;background:#ff6b81;"></div>
-    <div class="house" style="width:44px;height:56px;background:#f9db6d;"></div>
+    <div class="house" style="width:46px;height:62px;background:#e0565b;"></div>
+    <div class="house" style="width:54px;height:86px;background:#f7c948;"></div>
+    <div class="house" style="width:42px;height:68px;background:#2ec4b6;"></div>
+    <div class="house" style="width:60px;height:94px;background:#ff8c42;"></div>
+    <div class="house" style="width:48px;height:74px;background:#4ea8de;"></div>
+    <div class="house" style="width:52px;height:82px;background:#ff6b81;"></div>
+    <div class="house" style="width:46px;height:64px;background:#f9db6d;"></div>
+    <div class="house" style="width:50px;height:76px;background:#3a86ff;"></div>
   </div>
 
   <div class="ocean" aria-hidden="true"></div>
+  <div class="foam" aria-hidden="true"></div>
   <div class="beach" aria-hidden="true"></div>
 
-  <!-- Left Palm Tree -->
+  <!-- Left Palm Tree with coconuts -->
   <svg class="palm left" viewBox="0 0 240 400" aria-hidden="true">
     <path d="M95,400 Q112,260 128,135 Q132,120 138,118 L124,115 Q102,250 70,400 Z" fill="#18222f" />
+    <circle cx="123" cy="126" r="7" fill="#3a2718" />
+    <circle cx="136" cy="128" r="6.5" fill="#2c1d12" />
     <g transform="translate(131, 118)" fill="#0c2620">
       <path d="M0,0 C-45,-40 -95,-25 -125,18 C-85,-5 -45,-8 0,6 Z" />
       <path d="M0,0 C-35,-65 -80,-80 -115,-50 C-75,-55 -38,-40 0,2 Z" />
@@ -256,9 +507,11 @@
     </g>
   </svg>
 
-  <!-- Right Palm Tree -->
+  <!-- Right Palm Tree with coconuts -->
   <svg class="palm right" viewBox="0 0 240 400" aria-hidden="true">
     <path d="M95,400 Q112,260 128,135 Q132,120 138,118 L124,115 Q102,250 70,400 Z" fill="#18222f" />
+    <circle cx="123" cy="126" r="7" fill="#3a2718" />
+    <circle cx="136" cy="128" r="6.5" fill="#2c1d12" />
     <g transform="translate(131, 118)" fill="#0c2620">
       <path d="M0,0 C-45,-40 -95,-25 -125,18 C-85,-5 -45,-8 0,6 Z" />
       <path d="M0,0 C-35,-65 -80,-80 -115,-50 C-75,-55 -38,-40 0,2 Z" />
@@ -269,13 +522,52 @@
     </g>
   </svg>
 
-  <!-- Center Text -->
+  <!-- Center French Text -->
   <div class="hero">
-    <h1>Happy New Year<span class="year">2027</span></h1>
+    <h1>Bonne année<span class="year">2027</span></h1>
     <p>Bon Aña Nobo • Curaçao</p>
   </div>
 
-  <div class="hint">Click or tap anywhere for more fireworks</div>
+  <!-- Animated 6/7 trend hands -->
+  <div class="trend-67" aria-label="6 7 trend hands">
+    <div class="hand-wrap hand-left">
+      <span class="emoji">🤲</span>
+      <span class="num">6</span>
+    </div>
+    <div class="hand-wrap hand-right">
+      <span class="emoji">🤲</span>
+      <span class="num">7</span>
+    </div>
+  </div>
+
+  <!-- Clickable Treasure Chest -->
+  <button class="treasure-btn" id="treasureBtn" aria-label="Ouvrir le trésor">
+    <span class="treasure-label">✨ Clique sur le trésor ✨</span>
+    <svg width="96" height="72" viewBox="0 0 96 72">
+      <!-- Chest Base -->
+      <rect x="16" y="34" width="64" height="32" rx="4" fill="#6b3e1b" stroke="#3c210d" stroke-width="3" />
+      <rect x="24" y="34" width="8" height="32" fill="#d4a017" />
+      <rect x="64" y="34" width="8" height="32" fill="#d4a017" />
+      <rect x="42" y="32" width="12" height="14" rx="2" fill="#ffe066" stroke="#8a6508" stroke-width="2" />
+      <!-- Chest Lid -->
+      <g class="chest-lid">
+        <path d="M16,34 C16,16 30,10 48,10 C66,10 80,16 80,34 Z" fill="#824b20" stroke="#3c210d" stroke-width="3" />
+        <rect x="24" y="12" width="8" height="22" fill="#d4a017" />
+        <rect x="64" y="12" width="8" height="22" fill="#d4a017" />
+      </g>
+    </svg>
+  </button>
+
+  <div class="hint">Clique partout dans le ciel pour plus de feux d'artifice</div>
+
+  <!-- Letter Modal -->
+  <div class="modal-backdrop" id="letterModal" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+    <div class="letter-card">
+      <h2 id="letterTitle">Pour toi, Christie ❤️</h2>
+      <p>Bonne annee Christie, I think you start well this year on the sun and I can tell that a lot of good things will happen in 2027 for you and for us. Next new year hopefully we will be together. My year 2026 is full of good memories with you and it times to create new ones in 2027. I love you</p>
+      <button class="close-btn" id="closeLetter">Fermer</button>
+    </div>
+  </div>
 
   <script>
     const canvas = document.getElementById("fireworks");
@@ -300,13 +592,13 @@
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
       stars.length = 0;
-      for (let i = 0; i < 95; i++) {
+      for (let i = 0; i < 120; i++) {
         stars.push({
           x: Math.random() * width,
           y: Math.random() * height * 0.62,
-          r: Math.random() * 1.6 + 0.4,
+          r: Math.random() * 1.7 + 0.4,
           alpha: Math.random() * 0.7 + 0.3,
-          speed: Math.random() * 0.02 + 0.005
+          speed: Math.random() * 0.025 + 0.006
         });
       }
     }
@@ -316,13 +608,13 @@
 
     class Rocket {
       constructor(targetX, targetY) {
-        this.x = targetX ?? Math.random() * width * 0.76 + width * 0.12;
-        this.y = height * 0.76;
-        this.targetX = targetX ?? this.x + (Math.random() - 0.5) * 80;
-        this.targetY = targetY ?? Math.random() * height * 0.34 + height * 0.09;
+        this.x = targetX ?? Math.random() * width * 0.8 + width * 0.1;
+        this.y = height * 0.74;
+        this.targetX = targetX ?? this.x + (Math.random() - 0.5) * 90;
+        this.targetY = targetY ?? Math.random() * height * 0.38 + height * 0.07;
         this.color = colors[Math.floor(Math.random() * colors.length)];
         const angle = Math.atan2(this.targetY - this.y, this.targetX - this.x);
-        const speed = 7 + Math.random() * 3.5;
+        const speed = 7.5 + Math.random() * 4;
         this.vx = Math.cos(angle) * speed;
         this.vy = Math.sin(angle) * speed;
         this.trail = [];
@@ -331,12 +623,12 @@
 
       update() {
         this.trail.push({ x: this.x, y: this.y });
-        if (this.trail.length > 8) this.trail.shift();
+        if (this.trail.length > 10) this.trail.shift();
 
         this.x += this.vx;
         this.y += this.vy;
 
-        if (this.y <= this.targetY || Math.hypot(this.targetX - this.x, this.targetY - this.y) < 12) {
+        if (this.y <= this.targetY || Math.hypot(this.targetX - this.x, this.targetY - this.y) < 14) {
           this.exploded = true;
           explode(this.x, this.y, this.color);
         }
@@ -350,24 +642,24 @@
           else ctx.lineTo(p.x, p.y);
         }
         ctx.strokeStyle = this.color;
-        ctx.lineWidth = 2;
+        ctx.lineWidth = 2.4;
         ctx.stroke();
       }
     }
 
     class Particle {
-      constructor(x, y, color) {
+      constructor(x, y, color, speedBoost = 1) {
         this.x = x;
         this.y = y;
         this.color = color;
         const angle = Math.random() * Math.PI * 2;
-        const speed = Math.random() * 5.2 + 1.2;
+        const speed = (Math.random() * 5.8 + 1.4) * speedBoost;
         this.vx = Math.cos(angle) * speed;
         this.vy = Math.sin(angle) * speed;
         this.alpha = 1;
-        this.decay = Math.random() * 0.015 + 0.01;
-        this.gravity = 0.065;
-        this.size = Math.random() * 2.5 + 1.2;
+        this.decay = Math.random() * 0.013 + 0.008;
+        this.gravity = 0.062;
+        this.size = Math.random() * 2.8 + 1.3;
       }
 
       update() {
@@ -384,7 +676,7 @@
         ctx.globalAlpha = Math.max(0, this.alpha);
         ctx.fillStyle = this.color;
         ctx.shadowColor = this.color;
-        ctx.shadowBlur = 10;
+        ctx.shadowBlur = 12;
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
         ctx.fill();
@@ -392,64 +684,50 @@
       }
     }
 
-    function explode(x, y, color) {
-      const count = 65 + Math.floor(Math.random() * 35);
+    function explode(x, y, color, countOverride = null) {
+      const count = countOverride ?? (95 + Math.floor(Math.random() * 45));
       const secondary = colors[Math.floor(Math.random() * colors.length)];
       for (let i = 0; i < count; i++) {
         particles.push(new Particle(x, y, i % 3 === 0 ? secondary : color));
       }
     }
 
-    // Click or tap to launch fireworks anywhere
-    window.addEventListener("pointerdown", (e) => {
-      if (e.clientY < height * 0.72) {
-        rockets.push(new Rocket(e.clientX, e.clientY));
-      } else {
-        rockets.push(new Rocket(e.clientX, height * 0.25));
+    // Treasure chest click interaction
+    const treasureBtn = document.getElementById("treasureBtn");
+    const letterModal = document.getElementById("letterModal");
+    const closeLetter = document.getElementById("closeLetter");
+
+    treasureBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      treasureBtn.classList.add("open");
+      const rect = treasureBtn.getBoundingClientRect();
+      explode(rect.left + rect.width / 2, rect.top + 18, "#ffe066", 70);
+      setTimeout(() => {
+        letterModal.classList.add("show");
+      }, 320);
+    });
+
+    closeLetter.addEventListener("click", (e) => {
+      e.stopPropagation();
+      letterModal.classList.remove("show");
+      treasureBtn.classList.remove("open");
+    });
+
+    letterModal.addEventListener("click", (e) => {
+      if (e.target === letterModal) {
+        letterModal.classList.remove("show");
+        treasureBtn.classList.remove("open");
       }
     });
 
-    // Launch an automatic burst immediately & regularly
-    rockets.push(new Rocket(width * 0.3, height * 0.24));
-    rockets.push(new Rocket(width * 0.7, height * 0.2));
+    // Click or tap anywhere on the sky for extra fireworks
+    window.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("#treasureBtn") || e.target.closest(".letter-card")) return;
+      if (letterModal.classList.contains("show")) return;
+      rockets.push(new Rocket(e.clientX, Math.min(e.clientY, height * 0.55)));
+    });
 
-    setInterval(() => {
-      if (rockets.length < 5) {
-        rockets.push(new Rocket());
-      }
-    }, 900);
-
-    function animate() {
-      ctx.clearRect(0, 0, width, height);
-
-      // Twinkling stars
-      for (const s of stars) {
-        s.alpha += s.speed;
-        const opacity = 0.35 + Math.abs(Math.sin(s.alpha)) * 0.65;
-        ctx.fillStyle = `rgba(255, 250, 235, ${opacity})`;
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      // Update & draw rockets
-      for (let i = rockets.length - 1; i >= 0; i--) {
-        rockets[i].update();
-        rockets[i].draw();
-        if (rockets[i].exploded) rockets.splice(i, 1);
-      }
-
-      // Update & draw particles
-      for (let i = particles.length - 1; i >= 0; i--) {
-        particles[i].update();
-        particles[i].draw();
-        if (particles[i].alpha <= 0) particles.splice(i, 1);
-      }
-
-      requestAnimationFrame(animate);
-    }
-
-    animate();
-  </script>
-</body>
-</html>
+    // Immediate opening salvo
+    rockets.push(new Rocket(width * 0.22, height * 0.22));
+    rockets.push(new Rocket(width * 0.5, height * 0.16));
+    rockets.push(new Rocket
